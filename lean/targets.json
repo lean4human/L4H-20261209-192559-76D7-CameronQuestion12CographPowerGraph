@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-192559-76D7-CameronQuestion12CographPowerGraph",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does every cograph $\\Gamma$ occur as an induced subgraph of $\\operatorname{Pow}(G)$ for some finite group $G$ whose power graph $\\operatorname{Pow}(G)$ is itself a cograph?",
+          "title": "Cameron’s Question 12 on induced embeddings into cograph power graphs",
+          "value": "The question tests whether finite-group power graphs that are cographs can realize the whole class of cographs by induced embeddings."
+        },
+        "zh": {
+          "statement": "任给余图 $\\Gamma$，是否存在有限群 $G$，使得其幂图 $\\operatorname{Pow}(G)$ 本身是余图，并且包含与 $\\Gamma$ 同构的诱导子图？",
+          "title": "Cameron 问题 12：余图在同为余图的群幂图中的诱导嵌入",
+          "value": "本题检验有限群的幂图在自身为余图的条件下，能否通过诱导嵌入实现整个余图类。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter J. Cameron"
+        ],
+        "locator": "§8.1, Question 12, printed and PDF p. 39, after Theorem 8.3 and Question 11.",
+        "path": "README.md",
+        "prior_credit": "Peter J. Cameron posed the embedding question in §8.1. TrureTuring contributors (The Omega Institute) refuted the assertion with the four-cycle in Cameron.cameron_question12_false at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "revision": "650f17b0f019b9afc13a38c0d83e7cc4768c3108",
+        "sha256": "125c9116e304dbd03f17d6db848e493be350327125a92c6939a6e13ac33d6798"
+      },
+      "state": "preparing",
+      "target_digest": "8d52d4345a64de170511603481bffcb9b522d32b704b38f8c222fb7f0b25d765"
+    }
+  }
 }
