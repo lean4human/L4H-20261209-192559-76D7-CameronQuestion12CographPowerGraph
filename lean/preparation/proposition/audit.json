@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Empty graphs and graphs on fewer than four vertices satisfy the path exclusion. Section 14.4 discusses why the recursive characterization for finite cographs needs care for infinite graphs.",
+      "clause": "source-cograph",
+      "conclusion": "Each graph satisfying that hypothesis must have a finite group witness with a cograph power graph and the required induced embedding.",
+      "definitions": "The predicate applies the exclusion in Cameron §7.1 by forbidding an induced embedding of Mathlib’s path on four vertices into the source graph.",
+      "dependencies": "Mathlib supplies SimpleGraph.pathGraph and IsIndContained. The target directly uses induced-path exclusion from §7.1.",
+      "hypotheses": "The path exclusion is the sole graph hypothesis. The graph structure supplies symmetric, irreflexive adjacency, and there is no finiteness binder on the source.",
+      "nonvacuity": "The four-cycle is a finite source satisfying the hypothesis. On its four vertices the full induced graph is a cycle, with four edges, while the four-vertex path has three.",
+      "quantifiers": "Question 12 starts with an arbitrary cograph. Lean universally binds a vertex carrier in Type 0 and a simple graph on that carrier.",
+      "scope_and_credit": "Cameron gives the cograph criterion and poses the question. The TrureTuring archive uses the same source domain in Type 0, which represents every finite graph up to isomorphism.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trivial group is allowed. A group has an identity, so an empty carrier cannot occur as a group witness even though an empty source graph is allowed.",
+      "clause": "finite-group-witness",
+      "conclusion": "The same finite group supplies the power graph in both parts of the conclusion, so a witness must satisfy both required properties at once.",
+      "definitions": "Group G provides the group operations, including powers, and Finite G expresses finiteness of the underlying carrier without requiring an enumeration.",
+      "dependencies": "Mathlib provides the Group and Finite classes. Every finite group is isomorphic to one on a finite numbered carrier in Type 0, preserving the power graph.",
+      "hypotheses": "The witness is a finite group with no additional restriction on commutativity, nilpotence, prime-power order, or the order of its elements.",
+      "nonvacuity": "The trivial group gives a cograph power graph and hosts the one-vertex source, so the group and host conditions are jointly attainable.",
+      "quantifiers": "The group is existentially quantified after the universally quantified source graph and may depend on that source graph.",
+      "scope_and_credit": "The finite witness is explicit in Question 12. Cameron’s subsequent remark about prime-power groups suggests a possible approach.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and negative exponents are included. The identity is adjacent to each other element via exponent zero, and the inequality rules out all self-loops.",
+      "clause": "power-graph-adjacency",
+      "conclusion": "The target’s symmetric disjunction gives precisely the edge relation used by both the path exclusion and induced embedding on the host.",
+      "definitions": "Cameron’s §2.3 takes the group itself as the vertex set. The undirected simple power graph connects distinct vertices whenever either is an integer power of the other.",
+      "dependencies": "Mathlib supplies integer powers and simple graphs. The symmetry field swaps the two exponent witnesses and the looplessness field uses vertex inequality.",
+      "hypotheses": "Adjacency requires distinct group elements. Integer group powers are available from the group structure, while finiteness is imposed on the witness of the question.",
+      "nonvacuity": "A cyclic group of order two has an edge between its two elements. The trivial group gives the one-vertex graph with no edges.",
+      "quantifiers": "Every pair of vertices is tested for adjacency, with an integer exponent existentially quantified in either direction of the power relation.",
+      "scope_and_credit": "Section 2.3 supplies the power graph definition and credits its introduction to Kelarev and Quinn. The pinned Cameron.powerGraph has the same adjacency.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every host with fewer than four vertices satisfies path exclusion. A path-shaped selection of edges with extra edges among its vertices cannot witness a failure.",
+      "clause": "cograph-host",
+      "conclusion": "A valid host must be a cograph on all group elements, including those that are outside the image of the given graph.",
+      "definitions": "As for the source, the term cograph on the host means exclusion of an induced four-vertex path with all nonedges reflected.",
+      "dependencies": "The host property uses the target’s power graph construction and the same Mathlib induced-containment predicate used to express the source hypothesis.",
+      "hypotheses": "The property is tested on the full power graph of the witness group. It constrains the same group on which the induced-embedding obligation is imposed.",
+      "nonvacuity": "Cameron’s Proposition 8.1 supplies prime-power examples of groups whose power graphs are cographs, so this condition has actual finite instances.",
+      "quantifiers": "For the existential finite group already in scope, the first conjunct rules out every induced embedding of the four-vertex path in its power graph.",
+      "scope_and_credit": "The host restriction is stated in Question 12. Question 11 on the same page separately asks for a classification of groups satisfying this property.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty source has the empty embedding, and an embedding may use a proper subset of the host. An infinite source cannot inject into a finite group.",
+      "clause": "induced-embedding",
+      "conclusion": "The direction is from the given graph to the host. The embedding retains adjacency and nonadjacency between every pair of source vertices.",
+      "definitions": "The injection identifies the source with the subgraph induced on its image. Preservation and reflection of adjacency recover all host edges among the selected vertices.",
+      "dependencies": "Mathlib’s IsIndContained expresses the existence of a graph embedding. Its map_adj_iff law also appears in the fixed upstream proof at line 229.",
+      "hypotheses": "The source has the cograph condition and the host satisfies both its finite-group and cograph conditions. The embedding has no group homomorphism requirement.",
+      "nonvacuity": "The condition makes a claim even for finite cographs. TrureTuring’s counterexample is a four-cycle on Fin 4, obstructed for every allowed group witness.",
+      "quantifiers": "Under the same group witness, induced containment asserts the existence of an embedding for the given graph into that group’s power graph.",
+      "scope_and_credit": "Cameron defines induced subgraphs in §1.1 and requests this embedding in Question 12. The four-cycle refutation is the separately credited TrureTuring result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d701a497c69f6d6379a998e2768b3340484f0692b89d8177150a1d6b107d5aac",
+  "repository": "lean4human/L4H-20261209-192559-76D7-CameronQuestion12CographPowerGraph",
+  "reviewer_operation": "site-review-lHKC2tZSHzoqWOJuV9SVZ2pLSqKtV94NiuzW2X73MqI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Cameron’s Question 12 in §8.1, p. 39 is one universal assertion. The frozen manuscript preserves the arbitrary cograph, the existential finite group, the cograph condition on its power graph, and the induced copy of the given graph. The clauses also cover the source definitions in §1.1, §2.3 and §7.1. The surrounding classification question and remarks about possible constructions do not add hypotheses to Question 12. The TrureTuring result answers exactly this assertion in the negative.",
+  "source_digest": "125c9116e304dbd03f17d6db848e493be350327125a92c6939a6e13ac33d6798",
+  "target_id": "proposition"
+}

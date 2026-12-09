@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A cograph is a simple graph with no induced copy of the four-vertex path $P_4$.",
+      "id": "source-cograph",
+      "lean_fragment": "∀ (V : Type) (Γ : SimpleGraph V), (¬ (SimpleGraph.pathGraph 4).IsIndContained Γ) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for some finite group $G$ whose power graph",
+      "id": "finite-group-witness",
+      "lean_fragment": "∃ (G : Type) (_ : Group G) (_ : Finite G),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The undirected power graph $\\operatorname{Pow}(G)$ has all elements of $G$ as vertices. Distinct elements $x,y$ are adjacent exactly when $y=x^n$ or $x=y^n$ for some $n\\in\\mathbb{Z}$.",
+      "id": "power-graph-adjacency",
+      "lean_fragment": "Adj a b := a ≠ b ∧ ((∃ n : ℤ, a ^ n = b) ∨ (∃ n : ℤ, b ^ n = a))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose power graph $\\operatorname{Pow}(G)$ is itself a cograph?",
+      "id": "cograph-host",
+      "lean_fragment": "(¬ (SimpleGraph.pathGraph 4).IsIndContained (cameronQuestion12PowerGraph G)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An induced embedding is an injection on vertices that preserves and reflects adjacency.",
+      "id": "induced-embedding",
+      "lean_fragment": "Γ.IsIndContained (cameronQuestion12PowerGraph G)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-650f17b0f019b9afc13a38c0d83e7cc4768c3108",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target records the full affirmative assertion of Question 12. It uses induced-path exclusion for both graphs and an induced embedding into the undirected power graph of an existential finite group.",
+      "credit": "Peter J. Cameron posed Question 12 in Graphs defined on groups, arXiv:2102.11177v3, §8.1, p. 39. TrureTuring contributors at The Omega Institute give the four-cycle refutation in Cameron.cameron_question12_false at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+      "motivation": "Cameron asks how much of the class of cographs can be realized by induced embeddings in power graphs of finite groups that are themselves cographs.",
+      "statement": "Does every cograph $\\Gamma$ occur as an induced subgraph of $\\operatorname{Pow}(G)$ for some finite group $G$ whose power graph $\\operatorname{Pow}(G)$ is itself a cograph?",
+      "title": "Cameron’s Question 12 on induced embeddings into cograph power graphs"
+    },
+    "zh": {
+      "contribution": "Lean 固定第 12 问的完整肯定命题，对源图和宿主幂图均采用诱导四顶点路径排除条件，并要求源图诱导嵌入同一个有限群的无向幂图。",
+      "credit": "Peter J. Cameron 在《Graphs defined on groups》arXiv:2102.11177v3 第 8.1 节第 39 页提出第 12 问。The Omega Institute 的 TrureTuring 团队以四点环给出否证，固定声明为提交 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 的 Cameron.cameron_question12_false。",
+      "motivation": "Cameron 询问有限群的幂图在自身为余图时，能否通过诱导嵌入实现整个余图类。",
+      "statement": "任给余图 $\\Gamma$，是否存在有限群 $G$，使得其幂图 $\\operatorname{Pow}(G)$ 本身是余图，并且包含与 $\\Gamma$ 同构的诱导子图？",
+      "title": "Cameron 问题 12：余图在同为余图的群幂图中的诱导嵌入"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-192559-76D7-CameronQuestion12CographPowerGraph",
+  "review_scope": {
+    "boundary_cases": "The cograph test allows graphs on fewer than four vertices, including the empty graph. Trivial groups are admissible. An infinite source cannot embed into a finite host. The fixed finite counterexample also settles the usual finite-source reading of the question.",
+    "correspondence": {
+      "conclusion": "The target affirms that the input graph has an induced embedding into that witness group’s power graph. An answer in the negative proves the negation of the entire target.",
+      "correspondence": "The frozen statement and Target.lean express the same universal source and existential host, with the two host obligations joined by conjunction. Explicit vertex inequality gives the simple undirected power graph.",
+      "definitions": "Use induced subgraphs from §1.1, undirected integer-power adjacency from §2.3, and the induced four-vertex path exclusion in §7.1. Section 14.4 discusses the distinction between cograph definitions on infinite graphs.",
+      "hypotheses": "The input is a simple graph with no induced four-vertex path. The witness is a finite group whose entire undirected power graph must satisfy the same exclusion.",
+      "reviewer": "site-review-lHKC2tZSHzoqWOJuV9SVZ2pLSqKtV94NiuzW2X73MqI",
+      "scope": "This target is Question 12, following the recorded Type 0 formalization. Question 11 classifies groups with cograph power graphs, and Question 16 asks about infinitely many prime powers in the PSL family.",
+      "source_statement": "Peter J. Cameron, Graphs defined on groups, arXiv:2102.11177v3, §8.1, Question 12, printed and PDF p. 39. The question asks if each cograph is an induced subgraph of the cograph power graph of some finite group."
+    },
+    "dependencies": "The frozen target imports Mathlib for simple graphs, induced containment, the four-vertex path, finite group carriers and integer powers. The proof submission separately cites Cameron.cameron_question12_false from the fixed TrureTuring revision and uses the IsP4Free bridge.",
+    "domains": "The source vertex and group carriers are in Type 0. The source is an arbitrary simple graph on that carrier satisfying the path exclusion, while the group is finite. Finite graphs and groups of any universe have isomorphic copies on finite numbered carriers in Type 0.",
+    "nonvacuity": "The one-vertex graph embeds into the power graph of the trivial group. The four-cycle has no induced four-vertex path and is a finite source for which the cited result excludes every permitted host.",
+    "preparer": "site-publication-650f17b0f019b9afc13a38c0d83e7cc4768c3108",
+    "reviewer": "site-review-lHKC2tZSHzoqWOJuV9SVZ2pLSqKtV94NiuzW2X73MqI",
+    "source_sha256": "125c9116e304dbd03f17d6db848e493be350327125a92c6939a6e13ac33d6798",
+    "target_digest": "8d52d4345a64de170511603481bffcb9b522d32b704b38f8c222fb7f0b25d765"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter J. Cameron"
+    ],
+    "locator": "§8.1, Question 12, printed and PDF p. 39, after Theorem 8.3 and Question 11.",
+    "path": "README.md",
+    "prior_credit": "Peter J. Cameron posed the embedding question in §8.1. TrureTuring contributors (The Omega Institute) refuted the assertion with the four-cycle in Cameron.cameron_question12_false at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "revision": "650f17b0f019b9afc13a38c0d83e7cc4768c3108",
+    "sha256": "125c9116e304dbd03f17d6db848e493be350327125a92c6939a6e13ac33d6798"
+  },
+  "source_digest": "125c9116e304dbd03f17d6db848e493be350327125a92c6939a6e13ac33d6798",
+  "sources": {
+    "README.md": {
+      "sha256": "125c9116e304dbd03f17d6db848e493be350327125a92c6939a6e13ac33d6798"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The undirected power graph on all elements of a group. -/\ndef cameronQuestion12PowerGraph (G : Type) [Group G] : SimpleGraph G where\n  Adj a b := a ≠ b ∧ ((∃ n : ℤ, a ^ n = b) ∨ (∃ n : ℤ, b ^ n = a))\n  symm := ⟨fun _ _ h => ⟨h.1.symm, h.2.symm⟩⟩\n  loopless := ⟨fun _ h => h.1 rfl⟩\n\n/-- The assertion in Cameron's Question 12, arXiv:2102.11177v3, §8.1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) (Γ : SimpleGraph V), (¬ (SimpleGraph.pathGraph 4).IsIndContained Γ) →\n    ∃ (G : Type) (_ : Group G) (_ : Finite G),\n      (¬ (SimpleGraph.pathGraph 4).IsIndContained (cameronQuestion12PowerGraph G)) ∧\n        Γ.IsIndContained (cameronQuestion12PowerGraph G)\n",
+    "state": "preparing",
+    "target_digest": "8d52d4345a64de170511603481bffcb9b522d32b704b38f8c222fb7f0b25d765"
+  },
+  "target_id": "proposition"
+}

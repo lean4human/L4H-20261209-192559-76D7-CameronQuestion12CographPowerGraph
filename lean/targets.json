@@ -24,6 +24,30 @@
           "value": "本题检验有限群的幂图在自身为余图的条件下，能否通过诱导嵌入实现整个余图类。"
         }
       },
+      "review": {
+        "boundary_cases": "The cograph test allows graphs on fewer than four vertices, including the empty graph. Trivial groups are admissible. An infinite source cannot embed into a finite host. The fixed finite counterexample also settles the usual finite-source reading of the question.",
+        "correspondence": {
+          "conclusion": "The target affirms that the input graph has an induced embedding into that witness group’s power graph. An answer in the negative proves the negation of the entire target.",
+          "correspondence": "The frozen statement and Target.lean express the same universal source and existential host, with the two host obligations joined by conjunction. Explicit vertex inequality gives the simple undirected power graph.",
+          "definitions": "Use induced subgraphs from §1.1, undirected integer-power adjacency from §2.3, and the induced four-vertex path exclusion in §7.1. Section 14.4 discusses the distinction between cograph definitions on infinite graphs.",
+          "hypotheses": "The input is a simple graph with no induced four-vertex path. The witness is a finite group whose entire undirected power graph must satisfy the same exclusion.",
+          "reviewer": "site-review-lHKC2tZSHzoqWOJuV9SVZ2pLSqKtV94NiuzW2X73MqI",
+          "scope": "This target is Question 12, following the recorded Type 0 formalization. Question 11 classifies groups with cograph power graphs, and Question 16 asks about infinitely many prime powers in the PSL family.",
+          "source_statement": "Peter J. Cameron, Graphs defined on groups, arXiv:2102.11177v3, §8.1, Question 12, printed and PDF p. 39. The question asks if each cograph is an induced subgraph of the cograph power graph of some finite group."
+        },
+        "dependencies": "The frozen target imports Mathlib for simple graphs, induced containment, the four-vertex path, finite group carriers and integer powers. The proof submission separately cites Cameron.cameron_question12_false from the fixed TrureTuring revision and uses the IsP4Free bridge.",
+        "domains": "The source vertex and group carriers are in Type 0. The source is an arbitrary simple graph on that carrier satisfying the path exclusion, while the group is finite. Finite graphs and groups of any universe have isomorphic copies on finite numbered carriers in Type 0.",
+        "evidence": {
+          "audit_sha256": "aa9c8fd96d745a1ac86f90575c427170115a3af019799ed4b8b46344fd6438a9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d701a497c69f6d6379a998e2768b3340484f0692b89d8177150a1d6b107d5aac"
+        },
+        "nonvacuity": "The one-vertex graph embeds into the power graph of the trivial group. The four-cycle has no induced four-vertex path and is a finite source for which the cited result excludes every permitted host.",
+        "preparer": "site-publication-650f17b0f019b9afc13a38c0d83e7cc4768c3108",
+        "reviewer": "site-review-lHKC2tZSHzoqWOJuV9SVZ2pLSqKtV94NiuzW2X73MqI",
+        "source_sha256": "125c9116e304dbd03f17d6db848e493be350327125a92c6939a6e13ac33d6798",
+        "target_digest": "8d52d4345a64de170511603481bffcb9b522d32b704b38f8c222fb7f0b25d765"
+      },
       "source": {
         "authors": [
           "Peter J. Cameron"
@@ -34,7 +58,7 @@
         "revision": "650f17b0f019b9afc13a38c0d83e7cc4768c3108",
         "sha256": "125c9116e304dbd03f17d6db848e493be350327125a92c6939a6e13ac33d6798"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8d52d4345a64de170511603481bffcb9b522d32b704b38f8c222fb7f0b25d765"
     }
   }
